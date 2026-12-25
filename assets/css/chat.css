@@ -1,0 +1,529 @@
+/* Codevyne AI Chat Assistant: chat. Colours come from the CSS variables below; the brand and accent colours are set in the plugin settings. */
+:root {
+	--codevynewp-ai-brand: #2563eb;
+	--codevynewp-ai-brand-dark: #1d4ed8;
+	--codevynewp-ai-brand-ring: rgba(37, 99, 235, .18);
+	--codevynewp-ai-accent: #f59e0b;
+	--codevynewp-ai-bg: #ffffff;
+	--codevynewp-ai-soft: #f1f5f9;
+	--codevynewp-ai-text: #1f2937;
+	--codevynewp-ai-muted: #6b7280;
+	--codevynewp-ai-border: #e5e7eb;
+	--codevynewp-ai-page: #f8fafc;
+	--codevynewp-ai-side: #f1f5f9;
+	--codevynewp-ai-side-hover: #e2e8f0;
+	--codevynewp-ai-heading: #111827;
+	--codevynewp-ai-wa: #25d366;
+}
+.codevynewp-ai-theme-dark {
+	--codevynewp-ai-bg: #111827;
+	--codevynewp-ai-soft: #1f2937;
+	--codevynewp-ai-text: #e5e7eb;
+	--codevynewp-ai-muted: #9ca3af;
+	--codevynewp-ai-border: #374151;
+	--codevynewp-ai-page: #0b1220;
+	--codevynewp-ai-side: #0f172a;
+	--codevynewp-ai-side-hover: #1f2937;
+	--codevynewp-ai-heading: #f9fafb;
+}
+@media (prefers-color-scheme: dark) {
+	.codevynewp-ai-theme-auto {
+		--codevynewp-ai-bg: #111827;
+		--codevynewp-ai-soft: #1f2937;
+		--codevynewp-ai-text: #e5e7eb;
+		--codevynewp-ai-muted: #9ca3af;
+		--codevynewp-ai-border: #374151;
+		--codevynewp-ai-page: #0b1220;
+		--codevynewp-ai-side: #0f172a;
+		--codevynewp-ai-side-hover: #1f2937;
+		--codevynewp-ai-heading: #f9fafb;
+	}
+}
+.codevynewp-ai-chat {
+	--codevynewp-ai-user: var(--codevynewp-ai-brand);
+	--codevynewp-ai-user-text: #ffffff;
+	--codevynewp-ai-radius: 16px;
+	--codevynewp-ai-height: 640px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	height: var(--codevynewp-ai-height);
+	max-width: 860px;
+	margin: 0 auto;
+	background: var(--codevynewp-ai-bg);
+	color: var(--codevynewp-ai-text);
+	border: 1px solid var(--codevynewp-ai-border);
+	border-radius: var(--codevynewp-ai-radius);
+	overflow: hidden;
+	font-size: 15px;
+	line-height: 1.55;
+	box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+.codevynewp-ai-chat *, .codevynewp-ai-chat *::before, .codevynewp-ai-chat *::after { box-sizing: border-box; }
+
+.codevynewp-ai-chat__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--codevynewp-ai-border);
+	background: var(--codevynewp-ai-bg);
+}
+.codevynewp-ai-chat__who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.codevynewp-ai-chat__avatar {
+	width: 40px; height: 40px; flex: 0 0 40px;
+	border-radius: 50%;
+	background: var(--codevynewp-ai-brand);
+	color: #fff;
+	display: flex; align-items: center; justify-content: center;
+	font-weight: 700; font-size: 14px;
+	overflow: hidden;
+}
+.codevynewp-ai-chat__avatar img, .codevynewp-ai-msg__avatar img, .codevynewp-ai-welcome__avatar img { display: block; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50% !important; box-shadow: none !important; object-fit: cover; }
+.codevynewp-ai-chat__name { font-weight: 700; font-size: 16px; line-height: 1.2; }
+.codevynewp-ai-chat__sub { display: flex; align-items: center; gap: 6px; color: var(--codevynewp-ai-muted); font-size: 12px; }
+.codevynewp-ai-chat__dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex: 0 0 7px; }
+.codevynewp-ai-chat__actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+.codevynewp-ai-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+	padding: 7px 14px;
+	border-radius: 999px;
+	border: 1px solid transparent;
+	font: inherit; font-size: 13px; font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none !important;
+	cursor: pointer;
+	transition: background .15s, border-color .15s;
+}
+.codevynewp-ai-btn--ghost { background: transparent; border-color: var(--codevynewp-ai-border); color: var(--codevynewp-ai-text); }
+.codevynewp-ai-btn--ghost:hover { background: var(--codevynewp-ai-soft); }
+.codevynewp-ai-btn--wa { background: var(--codevynewp-ai-wa); color: #fff !important; }
+.codevynewp-ai-btn--wa:hover { filter: brightness(0.95); }
+.codevynewp-ai-btn--primary { background: var(--codevynewp-ai-brand); color: #fff !important; }
+.codevynewp-ai-btn--primary:hover { background: var(--codevynewp-ai-brand-dark); }
+.codevynewp-ai-btn:disabled { opacity: .6; cursor: default; }
+
+.codevynewp-ai-chat__messages {
+	flex: 1 1 auto;
+	overflow-y: auto;
+	padding: 18px 16px 8px;
+	background: var(--codevynewp-ai-soft);
+	scroll-behavior: smooth;
+}
+.codevynewp-ai-msg { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 12px; }
+.codevynewp-ai-msg__avatar {
+	width: 28px; height: 28px; flex: 0 0 28px;
+	border-radius: 50%;
+	background: var(--codevynewp-ai-brand);
+	color: #fff;
+	display: flex; align-items: center; justify-content: center;
+	font-size: 10px; font-weight: 700;
+	overflow: hidden;
+	align-self: flex-start;
+}
+.codevynewp-ai-msg--user { justify-content: flex-end; }
+.codevynewp-ai-msg__bubble {
+	max-width: min(85%, 640px);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+	padding: 10px 14px;
+	border-radius: 18px;
+	background: var(--codevynewp-ai-bg);
+	border: 1px solid var(--codevynewp-ai-border);
+	overflow-wrap: anywhere;
+}
+.codevynewp-ai-msg--assistant .codevynewp-ai-msg__bubble { border-top-left-radius: 6px; }
+.codevynewp-ai-msg--user .codevynewp-ai-msg__bubble {
+	background: var(--codevynewp-ai-user);
+	color: var(--codevynewp-ai-user-text);
+	border-color: transparent;
+	border-top-right-radius: 6px;
+	white-space: pre-wrap;
+}
+.codevynewp-ai-msg__bubble p { margin: 0 0 8px; }
+.codevynewp-ai-msg__bubble p:last-child { margin-bottom: 0; }
+.codevynewp-ai-msg__bubble ul, .codevynewp-ai-msg__bubble ol { margin: 4px 0 8px 20px; padding: 0; }
+.codevynewp-ai-msg__bubble li { margin: 2px 0; }
+.codevynewp-ai-msg__bubble a { color: var(--codevynewp-ai-brand); text-decoration: underline; font-weight: 600; }
+.codevynewp-ai-msg__bubble code { background: var(--codevynewp-ai-soft); padding: 1px 4px; border-radius: 4px; font-size: .92em; }
+
+.codevynewp-ai-msg--typing .codevynewp-ai-msg__bubble { display: inline-flex; align-items: center; gap: 8px; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-typing { display: inline-flex; gap: 3px; }
+.codevynewp-ai-typing i {
+	width: 6px; height: 6px; border-radius: 50%;
+	background: var(--codevynewp-ai-muted);
+	animation: codevynewp-ai-bounce 1.2s infinite ease-in-out;
+}
+.codevynewp-ai-typing i:nth-child(2) { animation-delay: .15s; }
+.codevynewp-ai-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes codevynewp-ai-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .codevynewp-ai-typing i { animation: none; } .codevynewp-ai-chat__messages { scroll-behavior: auto; } }
+
+.codevynewp-ai-notice {
+	margin: 0 auto 12px;
+	max-width: 90%;
+	text-align: center;
+	font-size: 13px;
+	color: #92400e;
+	background: #fffbeb;
+	border: 1px solid #fde68a;
+	border-radius: 10px;
+	padding: 8px 12px;
+}
+
+/* Cards */
+.codevynewp-ai-cards { display: grid; gap: 10px; margin: -2px 0 14px 36px; max-width: min(calc(100% - 36px), 600px); }
+.codevynewp-ai-card {
+	display: block;
+	background: var(--codevynewp-ai-bg);
+	border: 1px solid var(--codevynewp-ai-border);
+	border-radius: 14px;
+	padding: 14px;
+	color: var(--codevynewp-ai-text);
+	text-decoration: none !important;
+}
+.codevynewp-ai-card__kicker { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--codevynewp-ai-brand); margin-bottom: 6px; }
+.codevynewp-ai-card__big { display: flex; flex-direction: column; margin-bottom: 8px; }
+.codevynewp-ai-card__biglabel { font-size: 13px; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-card__bigvalue { font-size: 26px; font-weight: 800; line-height: 1.2; color: var(--codevynewp-ai-text); }
+.codevynewp-ai-card__rows { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0 0 8px; font-size: 14px; }
+.codevynewp-ai-card__rows dt { color: var(--codevynewp-ai-muted); margin: 0; }
+.codevynewp-ai-card__rows dd { margin: 0; font-weight: 600; text-align: right; }
+.codevynewp-ai-card__inputs { margin: 4px 0 8px; font-size: 14px; }
+.codevynewp-ai-card__inputs summary { cursor: pointer; color: var(--codevynewp-ai-brand); font-weight: 600; margin-bottom: 6px; }
+.codevynewp-ai-card__note { font-size: 12px; color: var(--codevynewp-ai-muted); margin: 0 0 10px; }
+.codevynewp-ai-card--article { display: flex; gap: 12px; padding: 10px; transition: border-color .15s; }
+.codevynewp-ai-card--article:hover, .codevynewp-ai-card--product:hover { border-color: var(--codevynewp-ai-brand); }
+.codevynewp-ai-card__thumb { width: 92px; height: 70px; flex: 0 0 92px; object-fit: cover; border-radius: 10px; }
+.codevynewp-ai-card__body { min-width: 0; }
+.codevynewp-ai-card__title { font-weight: 700; line-height: 1.3; margin-bottom: 4px; }
+.codevynewp-ai-card__excerpt { font-size: 13px; color: var(--codevynewp-ai-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.codevynewp-ai-card__more { font-size: 13px; font-weight: 600; color: var(--codevynewp-ai-brand); margin-top: 4px; }
+.codevynewp-ai-card--ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; font-weight: 600; margin: 0 0 12px; }
+.codevynewp-ai-cards .codevynewp-ai-card--ok { margin: 0; }
+.codevynewp-ai-card__bigvalue { overflow-wrap: anywhere; }
+
+/* Suggestions */
+.codevynewp-ai-chat__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 16px 12px 52px; background: var(--codevynewp-ai-soft); }
+.codevynewp-ai-chat__chips[hidden] { display: none; }
+.codevynewp-ai-chip {
+	border: 1px solid var(--codevynewp-ai-brand);
+	background: var(--codevynewp-ai-bg);
+	color: var(--codevynewp-ai-brand);
+	border-radius: 999px;
+	padding: 6px 12px;
+	font: inherit; font-size: 13px;
+	cursor: pointer;
+	text-align: left;
+}
+.codevynewp-ai-chip:hover { background: var(--codevynewp-ai-brand); color: #fff; }
+
+/* Composer */
+.codevynewp-ai-chat__composer {
+	display: flex; align-items: flex-end; gap: 6px;
+	margin: 0;
+	padding: 8px 12px 4px;
+	border-top: 1px solid var(--codevynewp-ai-border);
+	background: var(--codevynewp-ai-bg);
+}
+.codevynewp-ai-chat .codevynewp-ai-chat__input {
+	flex: 1 1 auto;
+	display: block;
+	box-sizing: border-box !important;
+	width: auto !important;
+	height: var(--codevynewp-ai-input-h, 46px) !important;
+	min-height: 46px !important;
+	max-height: 106px !important;
+	margin: 0 !important;
+	padding: 12px 16px !important;
+	border: 1px solid var(--codevynewp-ai-border) !important;
+	border-radius: 23px !important;
+	font: inherit;
+	font-size: 15px !important;
+	line-height: 20px !important;
+	color: var(--codevynewp-ai-text) !important;
+	background: var(--codevynewp-ai-soft) !important;
+	box-shadow: none;
+	outline: none;
+	resize: none !important;
+	white-space: pre-wrap !important;
+	overflow-wrap: break-word !important;
+	word-break: break-word;
+	overflow-x: hidden !important;
+	overflow-y: hidden !important;
+	transition: border-color .15s, background .15s;
+}
+.codevynewp-ai-chat .codevynewp-ai-chat__input.is-scroll { overflow-y: auto !important; }
+.codevynewp-ai-chat .codevynewp-ai-chat__input:focus { border-color: var(--codevynewp-ai-brand) !important; background: var(--codevynewp-ai-bg) !important; box-shadow: 0 0 0 3px var(--codevynewp-ai-brand-ring); }
+.codevynewp-ai-chat .codevynewp-ai-chat__input:disabled { opacity: .7; }
+.codevynewp-ai-chat .codevynewp-ai-chat__input::placeholder { color: var(--codevynewp-ai-muted); opacity: 1; }
+/* While empty, keep the hint on one line (it ends in "..." if the box is narrow). */
+.codevynewp-ai-chat .codevynewp-ai-chat__input:placeholder-shown { white-space: nowrap !important; text-overflow: ellipsis; }
+
+.codevynewp-ai-chat__foot { flex: 0 0 auto; padding: 2px 16px 8px; background: var(--codevynewp-ai-bg); font-size: 11px; line-height: 1.45; color: var(--codevynewp-ai-muted); text-align: center; }
+.codevynewp-ai-chat__foot p { margin: 0 0 2px; }
+/* The messages take every bit of height that is left. */
+.codevynewp-ai-chat__header, .codevynewp-ai-chat__chips, .codevynewp-ai-chat__composer { flex: 0 0 auto; }
+.codevynewp-ai-chat__messages { flex: 1 1 auto; min-height: 0; }
+/* In the popup the disclaimer shows two lines; a tap shows all of it. */
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__disclaimer {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	cursor: pointer;
+}
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__foot.is-open .codevynewp-ai-chat__disclaimer { display: block; }
+/* In the popup the suggestion chips sit in one row that swipes sideways, so they don't eat the answers area. */
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__chips { flex-wrap: nowrap; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__chips::-webkit-scrollbar { display: none; }
+.codevynewp-ai-chat--popup .codevynewp-ai-chip { flex: 0 0 auto; white-space: nowrap; }
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__footlinks { display: flex; justify-content: center; gap: 4px; white-space: nowrap; }
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__footlinks > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__footlinks > .codevynewp-ai-link { flex: none; }
+.codevynewp-ai-link { background: none; border: 0; padding: 0; font: inherit; color: var(--codevynewp-ai-brand); font-weight: 600; text-decoration: underline; cursor: pointer; }
+
+/* Call-back form */
+.codevynewp-ai-form { max-width: min(calc(100% - 36px), 600px); margin: 0 0 14px 36px; }
+.codevynewp-ai-form__intro { margin: 0 0 10px; font-size: 14px; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-form__field { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+.codevynewp-ai-form__field input, .codevynewp-ai-form__field textarea {
+	display: block; width: 100%; margin-top: 3px;
+	padding: 8px 10px;
+	border: 1px solid var(--codevynewp-ai-border);
+	border-radius: 8px;
+	font: inherit; font-weight: 400;
+}
+.codevynewp-ai-form__consent { display: block; font-size: 13px; margin: 6px 0 8px; }
+.codevynewp-ai-form__error { color: #b91c1c; font-size: 13px; margin: 0 0 8px; }
+.codevynewp-ai-form__error:empty { display: none; }
+.codevynewp-ai-form__buttons { display: flex; gap: 8px; }
+.codevynewp-ai-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+
+/* Full-page template */
+body.codevynewp-ai-full-page { margin: 0; background: var(--codevynewp-ai-page); }
+
+/* Popup mode */
+.codevynewp-ai-chat--popup { height: 100%; max-width: none; margin: 0; border: 0; border-radius: inherit; box-shadow: none; }
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__header { padding: 10px 10px 10px 14px; background: var(--codevynewp-ai-brand); color: #fff; border-bottom: 0; }
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__sub { color: rgba(255, 255, 255, .85); }
+.codevynewp-ai-chat--popup .codevynewp-ai-chat__avatar { background: #fff; color: var(--codevynewp-ai-brand); }
+.codevynewp-ai-chat--popup .codevynewp-ai-btn__label { display: none; }
+.codevynewp-ai-chat.codevynewp-ai-chat--popup .codevynewp-ai-btn--new { color: #fff !important; border-color: rgba(255, 255, 255, .45) !important; }
+.codevynewp-ai-chat.codevynewp-ai-chat--popup .codevynewp-ai-btn--new:hover { background: rgba(255, 255, 255, .15) !important; }
+.codevynewp-ai-chat.codevynewp-ai-chat--popup .codevynewp-ai-chat__actions .codevynewp-ai-btn { width: 34px; height: 34px; padding: 0 !important; }
+.codevynewp-ai-chat.codevynewp-ai-chat--popup .codevynewp-ai-chat__close { color: #fff !important; }
+.codevynewp-ai-chat.codevynewp-ai-chat--popup .codevynewp-ai-chat__close:hover { background: rgba(255, 255, 255, .15) !important; }
+.codevynewp-ai-chat--popup .codevynewp-ai-msg__bubble { max-width: 88%; }
+
+@media (max-width: 600px) {
+	.codevynewp-ai-chat { border-radius: 0; border-left: 0; border-right: 0; font-size: 15px; }
+	.codevynewp-ai-chat:not(.codevynewp-ai-chat--full):not(.codevynewp-ai-chat--popup) { height: min(var(--codevynewp-ai-height), 85vh); }
+	.codevynewp-ai-msg__bubble { max-width: 88%; }
+	.codevynewp-ai-cards, .codevynewp-ai-form { margin-left: 0; max-width: 100%; }
+	.codevynewp-ai-chat__chips { padding-left: 16px; }
+	.codevynewp-ai-msg__avatar { display: none; }
+	.codevynewp-ai-chat__actions .codevynewp-ai-btn__label { display: none; }
+	.codevynewp-ai-chat.codevynewp-ai-chat .codevynewp-ai-chat__actions .codevynewp-ai-btn { width: 36px; height: 36px; padding: 0 !important; }
+	/* 16px stops iPhones zooming in when the box is tapped. */
+	.codevynewp-ai-chat .codevynewp-ai-chat__input { font-size: 16px !important; }
+	.codevynewp-ai-chat__disclaimer {
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		cursor: pointer;
+	}
+	.codevynewp-ai-chat__foot.is-open .codevynewp-ai-chat__disclaimer { display: block; }
+	.codevynewp-ai-chat__chips { flex-wrap: nowrap; overflow-x: auto; padding: 4px 16px 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+	.codevynewp-ai-chat__chips::-webkit-scrollbar { display: none; }
+	.codevynewp-ai-chip { flex: 0 0 auto; white-space: nowrap; }
+	.codevynewp-ai-chat__footlinks { display: flex; justify-content: center; gap: 4px; white-space: nowrap; }
+	.codevynewp-ai-chat__footlinks > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+	.codevynewp-ai-chat__footlinks > .codevynewp-ai-link { flex: none; }
+}
+
+/*
+ * Theme guard. Many themes style every button, [type=submit], textarea and svg.
+ * These rules keep the chat's own look whatever the theme does.
+ */
+.codevynewp-ai-chat button, .codevynewp-ai-chat .codevynewp-ai-btn, .codevynewp-ai-chat [type="submit"] {
+	margin: 0;
+	min-width: 0;
+	min-height: 0;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+	text-shadow: none !important;
+	font-family: inherit;
+	line-height: 1.2;
+	box-shadow: none;
+}
+.codevynewp-ai-chat .codevynewp-ai-svg {
+	display: block;
+	flex: none;
+	max-width: none !important;
+	max-height: none !important;
+	fill: none;
+}
+.codevynewp-ai-chat .codevynewp-ai-btn .codevynewp-ai-svg { width: 16px !important; height: 16px !important; }
+.codevynewp-ai-chat .codevynewp-ai-btn--wa .codevynewp-ai-svg { fill: currentColor; }
+.codevynewp-ai-chat .codevynewp-ai-btn { padding: 7px 12px !important; border-radius: 999px !important; }
+.codevynewp-ai-chat .codevynewp-ai-btn--ghost { background: transparent !important; color: var(--codevynewp-ai-text) !important; border: 1px solid var(--codevynewp-ai-border) !important; }
+.codevynewp-ai-chat .codevynewp-ai-btn--ghost:hover { background: var(--codevynewp-ai-soft) !important; }
+.codevynewp-ai-chat .codevynewp-ai-btn--wa { background: var(--codevynewp-ai-wa) !important; color: #fff !important; border: 0 !important; }
+.codevynewp-ai-chat .codevynewp-ai-btn--primary { background: var(--codevynewp-ai-brand) !important; color: #fff !important; border: 0 !important; }
+.codevynewp-ai-chat .codevynewp-ai-btn--primary:hover { background: var(--codevynewp-ai-brand-dark) !important; }
+.codevynewp-ai-chat .codevynewp-ai-icon-btn {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 34px; height: 34px;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 50% !important;
+	background: transparent !important;
+	color: var(--codevynewp-ai-text) !important;
+	cursor: pointer;
+}
+.codevynewp-ai-chat .codevynewp-ai-icon-btn .codevynewp-ai-svg { width: 20px !important; height: 20px !important; }
+.codevynewp-ai-chat .codevynewp-ai-chat__send {
+	display: flex !important; align-items: center; justify-content: center;
+	width: 46px !important; height: 46px !important; flex: 0 0 46px;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 50% !important;
+	background: var(--codevynewp-ai-brand) !important;
+	color: #fff !important;
+	cursor: pointer;
+	transition: background .15s, transform .1s;
+}
+.codevynewp-ai-chat .codevynewp-ai-chat__send:hover { background: var(--codevynewp-ai-brand-dark) !important; }
+.codevynewp-ai-chat .codevynewp-ai-chat__send:active { transform: scale(.95); }
+.codevynewp-ai-chat .codevynewp-ai-chat__send .codevynewp-ai-svg { width: 22px !important; height: 22px !important; }
+.codevynewp-ai-chat .codevynewp-ai-chat__send:disabled { opacity: .45; cursor: default; transform: none; }
+.codevynewp-ai-chat .codevynewp-ai-chip { padding: 6px 12px !important; border-radius: 999px !important; background: var(--codevynewp-ai-bg) !important; color: var(--codevynewp-ai-brand) !important; border: 1px solid var(--codevynewp-ai-brand) !important; }
+.codevynewp-ai-chat .codevynewp-ai-chip:hover { background: var(--codevynewp-ai-brand) !important; color: #fff !important; }
+.codevynewp-ai-chat .codevynewp-ai-link { padding: 0 !important; background: none !important; border: 0 !important; color: var(--codevynewp-ai-brand) !important; }
+.codevynewp-ai-chat .codevynewp-ai-btn:focus-visible, .codevynewp-ai-chat .codevynewp-ai-chat__send:focus-visible, .codevynewp-ai-chat .codevynewp-ai-chip:focus-visible, .codevynewp-ai-chat .codevynewp-ai-icon-btn:focus-visible {
+	outline: 2px solid var(--codevynewp-ai-accent);
+	outline-offset: 2px;
+}
+
+/* ---------- Full-screen chat page (0.2.2) ---------- */
+html.codevynewp-ai-app-html, html.codevynewp-ai-app-html body.codevynewp-ai-app-page { height: 100%; margin: 0 !important; padding: 0 !important; overflow: hidden; background: var(--codevynewp-ai-page); }
+body.codevynewp-ai-app-page { overscroll-behavior: none; }
+.codevynewp-ai-app { position: fixed; inset: 0; top: var(--wp-admin--admin-bar--height, 0px); z-index: 1; display: flex; }
+.codevynewp-ai-sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.codevynewp-ai-chat.codevynewp-ai-chat--app {
+	flex-direction: row;
+	width: 100%; height: 100%; max-width: none;
+	margin: 0; border: 0; border-radius: 0; box-shadow: none;
+	background: var(--codevynewp-ai-page);
+	position: relative;
+}
+
+/* Sidebar */
+.codevynewp-ai-side {
+	flex: 0 0 260px; width: 260px; min-height: 0;
+	display: flex; flex-direction: column; gap: 6px;
+	padding: 14px 12px 12px;
+	background: var(--codevynewp-ai-side);
+	border-right: 1px solid var(--codevynewp-ai-border);
+	transition: margin-left .2s ease;
+}
+.codevynewp-ai-chat--app.is-side-closed .codevynewp-ai-side { margin-left: -260px; visibility: hidden; transition: margin-left .2s ease, visibility 0s .2s; }
+.codevynewp-ai-side__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 2px 10px; }
+.codevynewp-ai-side__home { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--codevynewp-ai-text) !important; text-decoration: none !important; font-weight: 700; font-size: 16px; }
+.codevynewp-ai-side__logo { width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%; background: var(--codevynewp-ai-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; overflow: hidden; }
+.codevynewp-ai-side__logo img { width: 100%; height: 100%; object-fit: cover; }
+.codevynewp-ai-side__site { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codevynewp-ai-chat .codevynewp-ai-btn.codevynewp-ai-side__new {
+	width: 100%; justify-content: center; gap: 8px;
+	padding: 10px 14px !important;
+	border: 1px solid var(--codevynewp-ai-border) !important; border-radius: 12px !important;
+	background: var(--codevynewp-ai-bg) !important; color: var(--codevynewp-ai-text) !important;
+	font-size: 14px; font-weight: 600;
+}
+.codevynewp-ai-chat .codevynewp-ai-btn.codevynewp-ai-side__new:hover { border-color: var(--codevynewp-ai-brand) !important; color: var(--codevynewp-ai-brand) !important; }
+.codevynewp-ai-side__label { margin: 14px 6px 4px; font-size: 12px; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-side__list { list-style: none; margin: 0 !important; padding: 0 !important; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.codevynewp-ai-side__list li { margin: 0; padding: 0; list-style: none; }
+.codevynewp-ai-chat .codevynewp-ai-side__item {
+	display: flex; align-items: center; gap: 8px; width: 100%;
+	padding: 8px !important; border: 0 !important; border-radius: 8px !important;
+	background: transparent !important; color: var(--codevynewp-ai-text) !important;
+	font-size: 14px; font-weight: 400; text-align: left; cursor: pointer;
+}
+.codevynewp-ai-chat .codevynewp-ai-side__item:hover, .codevynewp-ai-chat .codevynewp-ai-side__item.is-active { background: var(--codevynewp-ai-side-hover) !important; }
+.codevynewp-ai-chat .codevynewp-ai-side__item .codevynewp-ai-svg { width: 16px !important; height: 16px !important; flex: none; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-side__itemtext { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codevynewp-ai-side__empty { padding: 6px 8px; font-size: 13px; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-chat .codevynewp-ai-side__clear[hidden] { display: none !important; }
+.codevynewp-ai-side__foot { padding: 10px 6px 0; border-top: 1px solid var(--codevynewp-ai-border); font-size: 12px; }
+
+/* Main area */
+.codevynewp-ai-main { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.codevynewp-ai-main__bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 12px 18px; }
+.codevynewp-ai-chat .codevynewp-ai-main__menu { display: none; }
+.codevynewp-ai-chat--app.is-side-closed .codevynewp-ai-main__menu { display: inline-flex; }
+.codevynewp-ai-main__title { display: none; align-items: center; gap: 8px; min-width: 0; font-weight: 700; font-size: 15px; }
+.codevynewp-ai-chat--app.is-side-closed .codevynewp-ai-main__title { display: flex; }
+.codevynewp-ai-main__title .codevynewp-ai-chat__avatar { width: 30px; height: 30px; flex: 0 0 30px; font-size: 11px; }
+.codevynewp-ai-main__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codevynewp-ai-main__spacer { flex: 1 1 auto; }
+.codevynewp-ai-main__wa { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--codevynewp-ai-wa); color: #fff !important; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(37, 211, 102, .3); }
+.codevynewp-ai-main__wa .codevynewp-ai-svg { width: 21px !important; height: 21px !important; max-width: none !important; }
+
+/* Welcome screen before the first question */
+.codevynewp-ai-welcome { display: none; }
+.codevynewp-ai-chat--app.is-empty .codevynewp-ai-welcome {
+	flex: 1 1 auto; min-height: 0; overflow-y: auto;
+	display: flex; flex-direction: column; align-items: center; justify-content: center;
+	padding: 12px 20px 20px; text-align: center;
+}
+.codevynewp-ai-welcome__avatar { width: 68px; height: 68px; flex: none; border-radius: 50%; background: var(--codevynewp-ai-brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; overflow: hidden; box-shadow: 0 10px 30px var(--codevynewp-ai-brand-ring); }
+.codevynewp-ai-welcome__kicker { margin: 18px 0 6px !important; color: var(--codevynewp-ai-muted); font-size: 18px; }
+.codevynewp-ai-chat .codevynewp-ai-welcome__title {
+	margin: 0 0 24px !important; max-width: 700px;
+	font-size: clamp(28px, 4.2vw, 46px); line-height: 1.12; font-weight: 800; letter-spacing: -.02em;
+	color: var(--codevynewp-ai-heading); text-transform: none;
+}
+.codevynewp-ai-welcome__grad { background: linear-gradient(90deg, var(--codevynewp-ai-brand), var(--codevynewp-ai-brand) 40%, var(--codevynewp-ai-accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.codevynewp-ai-chat--app .codevynewp-ai-chat__chips { flex-wrap: wrap; overflow: visible; justify-content: center; max-width: 720px; padding: 0; background: transparent; }
+.codevynewp-ai-chat--app .codevynewp-ai-chip { white-space: normal; }
+
+/* Answers scroll; the message box stays at the bottom */
+.codevynewp-ai-chat--app .codevynewp-ai-chat__messages { flex: 1 1 auto; min-height: 0; background: transparent; padding: 8px max(18px, calc((100% - 820px) / 2)) 16px; }
+.codevynewp-ai-chat--app.is-empty .codevynewp-ai-chat__messages { flex: 0 0 auto; }
+.codevynewp-ai-chat--app.is-empty .codevynewp-ai-chat__messages:empty { display: none; }
+.codevynewp-ai-main__dock { flex: none; width: 100%; max-width: 860px; margin: 0 auto; padding: 0 18px 10px; }
+.codevynewp-ai-chat--app .codevynewp-ai-chat__composer { padding: 0 0 6px; border: 0; background: transparent; }
+.codevynewp-ai-chat--app .codevynewp-ai-chat__input { background: var(--codevynewp-ai-bg) !important; box-shadow: 0 4px 18px rgba(15, 23, 42, .07); }
+.codevynewp-ai-chat--app .codevynewp-ai-chat__foot { padding: 2px 0 0; background: transparent; }
+.codevynewp-ai-scrim { display: none; }
+
+@media (max-width: 860px) {
+	.codevynewp-ai-side {
+		position: absolute; top: 0; bottom: 0; left: 0; z-index: 5;
+		width: min(290px, 84vw);
+		transform: translateX(-102%); transition: transform .2s ease;
+	}
+	.codevynewp-ai-chat--app.is-side-closed .codevynewp-ai-side { margin-left: 0; visibility: visible; }
+	.codevynewp-ai-chat--app.is-side-open .codevynewp-ai-side { transform: none; box-shadow: 0 10px 40px rgba(15, 23, 42, .25); }
+	.codevynewp-ai-chat--app.is-side-open .codevynewp-ai-scrim { display: block; position: absolute; inset: 0; z-index: 4; background: rgba(15, 23, 42, .35); }
+	.codevynewp-ai-chat .codevynewp-ai-main__menu, .codevynewp-ai-main__title { display: inline-flex; }
+	.codevynewp-ai-main__title { display: flex; }
+	.codevynewp-ai-main__bar { padding: 8px 12px; background: var(--codevynewp-ai-bg); border-bottom: 1px solid var(--codevynewp-ai-border); }
+	.codevynewp-ai-chat--app .codevynewp-ai-chat__messages { padding: 10px 12px 12px; }
+	.codevynewp-ai-main__dock { padding: 0 10px 6px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+	.codevynewp-ai-chat--app .codevynewp-ai-chat__composer { padding-top: 6px; }
+	.codevynewp-ai-chat .codevynewp-ai-welcome__title { font-size: 28px; }
+}
+
+/* ---------- Product cards and form hints (1.0.0) ---------- */
+.codevynewp-ai-card--product { display: flex; gap: 12px; padding: 10px; align-items: flex-start; text-decoration: none !important; color: var(--codevynewp-ai-text) !important; }
+.codevynewp-ai-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 2px; }
+.codevynewp-ai-card__price { font-weight: 700; color: var(--codevynewp-ai-text); }
+.codevynewp-ai-card__badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--codevynewp-ai-accent); color: #111827; }
+.codevynewp-ai-card__badge--out { background: var(--codevynewp-ai-soft); color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-form__hint { margin: -4px 0 8px; font-size: 12px; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-chat__disclaimer[hidden] { display: none !important; }

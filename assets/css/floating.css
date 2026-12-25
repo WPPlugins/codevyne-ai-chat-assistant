@@ -1,0 +1,142 @@
+/* Codevyne AI Chat Assistant: floating buttons and chat popup. */
+:root {
+	--codevynewp-ai-brand: #2563eb;
+	--codevynewp-ai-brand-dark: #1d4ed8;
+	--codevynewp-ai-accent: #f59e0b;
+}
+.codevynewp-ai-floating {
+	position: fixed;
+	bottom: 20px;
+	z-index: 99990;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+}
+.codevynewp-ai-floating--right { right: 20px; }
+.codevynewp-ai-floating--left { left: 20px; align-items: flex-start; }
+
+.codevynewp-ai-floating__wa {
+	width: 56px; height: 56px;
+	border-radius: 50%;
+	background: #25d366;
+	color: #fff !important;
+	display: flex; align-items: center; justify-content: center;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+	text-decoration: none !important;
+	transition: transform .15s;
+}
+.codevynewp-ai-floating__wa:hover { transform: scale(1.06); }
+.codevynewp-ai-floating__wa svg { display: block; max-width: none; }
+.codevynewp-ai-floating__ai {
+	padding: 12px 18px;
+	border-radius: 999px;
+	background: var(--codevynewp-ai-brand);
+	color: #fff !important;
+	font-weight: 700;
+	font-size: 15px;
+	line-height: 1;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+	text-decoration: none !important;
+}
+.codevynewp-ai-floating__ai:hover { background: var(--codevynewp-ai-brand-dark); }
+
+/* Popup launcher: a round chat icon, or a pill when it has a label. */
+.codevynewp-ai-floating .codevynewp-ai-launcher {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-width: 60px;
+	height: 60px;
+	margin: 0;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 999px !important;
+	background: var(--codevynewp-ai-brand) !important;
+	color: #fff !important;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1;
+	text-transform: none !important;
+	letter-spacing: normal !important;
+	box-shadow: 0 8px 24px rgba(15, 23, 42, .25);
+	cursor: pointer;
+	transition: transform .15s, background .15s;
+}
+.codevynewp-ai-floating .codevynewp-ai-launcher--label { padding: 0 22px 0 18px !important; }
+.codevynewp-ai-floating .codevynewp-ai-launcher:hover { background: var(--codevynewp-ai-brand-dark) !important; transform: translateY(-2px); }
+.codevynewp-ai-floating .codevynewp-ai-launcher:focus-visible { outline: 3px solid var(--codevynewp-ai-accent); outline-offset: 3px; }
+.codevynewp-ai-launcher svg { display: block; flex: none; width: 28px !important; height: 28px !important; max-width: none !important; }
+.codevynewp-ai-launcher .codevynewp-ai-launcher__close { display: none; }
+.codevynewp-ai-launcher[aria-expanded="true"] .codevynewp-ai-launcher__open { display: none; }
+.codevynewp-ai-launcher[aria-expanded="true"] .codevynewp-ai-launcher__close { display: block; }
+.codevynewp-ai-launcher[aria-expanded="true"] .codevynewp-ai-launcher__label { display: none; }
+.codevynewp-ai-launcher--label[aria-expanded="true"] { padding: 0 !important; width: 60px; }
+
+/* Your own icon image: fills the round icon, or sits in a small circle beside the text. */
+.codevynewp-ai-floating .codevynewp-ai-launcher--img { overflow: hidden; }
+.codevynewp-ai-launcher .codevynewp-ai-launcher__img {
+	display: block;
+	flex: none;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 50% !important;
+	box-shadow: none !important;
+	object-fit: cover;
+}
+.codevynewp-ai-floating .codevynewp-ai-launcher--img:not(.codevynewp-ai-launcher--label) { width: 60px; }
+.codevynewp-ai-floating .codevynewp-ai-launcher--img.codevynewp-ai-launcher--label { padding: 0 22px 0 6px !important; }
+.codevynewp-ai-launcher--label .codevynewp-ai-launcher__img { width: 48px !important; height: 48px !important; }
+.codevynewp-ai-launcher[aria-expanded="true"] .codevynewp-ai-launcher__img { display: none; }
+.codevynewp-ai-floating .codevynewp-ai-launcher--img.codevynewp-ai-launcher--label[aria-expanded="true"] { padding: 0 !important; }
+.codevynewp-ai-floating__ai { display: inline-flex; align-items: center; gap: 8px; }
+.codevynewp-ai-floating__ai .codevynewp-ai-floating__ai-img { width: 24px !important; height: 24px !important; max-width: none !important; margin: -4px 0 !important; border-radius: 50% !important; object-fit: cover; display: block; }
+
+/* Popup window */
+.codevynewp-ai-popup {
+	position: fixed;
+	bottom: 96px;
+	z-index: 99991;
+	width: 400px;
+	height: min(620px, calc(100vh - 110px));
+	height: min(620px, calc(100dvh - 110px));
+	border-radius: 18px;
+	background: var(--codevynewp-ai-bg, #fff);
+	box-shadow: 0 18px 50px rgba(15, 23, 42, .28);
+	overflow: hidden;
+	animation: codevynewp-ai-pop .18s ease-out;
+}
+.codevynewp-ai-popup[hidden] { display: none !important; }
+.codevynewp-ai-popup--right { right: 20px; }
+.codevynewp-ai-popup--left { left: 20px; }
+@keyframes codevynewp-ai-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* While the popup is open, the WhatsApp button steps aside (the chat has its own). */
+.codevynewp-ai-popup-open .codevynewp-ai-floating__wa { display: none; }
+
+@media (max-width: 600px) {
+	.codevynewp-ai-floating--right { right: 14px; }
+	.codevynewp-ai-floating--left { left: 14px; }
+	.codevynewp-ai-floating { bottom: 14px; }
+	.codevynewp-ai-floating__wa { width: 50px; height: 50px; }
+	.codevynewp-ai-floating .codevynewp-ai-launcher { height: 54px; min-width: 54px; }
+	.codevynewp-ai-floating .codevynewp-ai-launcher--img:not(.codevynewp-ai-launcher--label) { width: 54px; }
+	.codevynewp-ai-launcher--label .codevynewp-ai-launcher__img { width: 42px !important; height: 42px !important; }
+	.codevynewp-ai-popup {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 0;
+	}
+	/* On phones the popup fills the screen and has its own close button. */
+	.codevynewp-ai-popup-open .codevynewp-ai-floating { display: none; }
+	html.codevynewp-ai-popup-open, html.codevynewp-ai-popup-open body { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) { .codevynewp-ai-popup { animation: none; } .codevynewp-ai-floating .codevynewp-ai-launcher { transition: none; } }
+@media print { .codevynewp-ai-floating, .codevynewp-ai-popup { display: none !important; } }

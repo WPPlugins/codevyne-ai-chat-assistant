@@ -1,0 +1,213 @@
+.codevynewp-ai-admin .codevynewp-ai-usage { max-width: 900px; margin-bottom: 6px; }
+.codevynewp-ai-admin .codevynewp-ai-usage td, .codevynewp-ai-admin .codevynewp-ai-usage th { text-align: right; }
+.codevynewp-ai-admin .codevynewp-ai-usage td:first-child, .codevynewp-ai-admin .codevynewp-ai-usage th:first-child { text-align: left; }
+.codevynewp-ai-admin__intro { background: #fff; border-left: 4px solid #2271b1; padding: 4px 14px; margin: 12px 0; max-width: 900px; }
+.codevynewp-ai-status { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #f0f0f1; }
+.codevynewp-ai-status--new { background: #fef3c7; color: #92400e; }
+.codevynewp-ai-status--contacted { background: #dbeafe; color: #1e40af; }
+.codevynewp-ai-status--closed { background: #dcfce7; color: #166534; }
+.codevynewp-ai-admin .column-message { width: 30%; }
+.codevynewp-ai-image-field { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.codevynewp-ai-image-field__preview { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: #2271b1; border: 1px solid #dcdcde; flex: none; }
+.codevynewp-ai-image-field__preview[hidden] { display: none; }
+.codevynewp-ai-image-field__preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.codevynewp-ai-image-field [hidden] { display: none; }
+.codevynewp-ai-transcript { max-width: 820px; margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+.codevynewp-ai-transcript__msg { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 10px 14px; }
+.codevynewp-ai-transcript__msg--user { background: #f0f6fc; border-color: #c5d9ed; margin-left: 60px; }
+.codevynewp-ai-transcript__msg strong { display: block; margin-bottom: 4px; font-size: 12px; color: #50575e; }
+
+/* ---------- Settings page ---------- */
+.codevynewp-ai-settings { --codevynewp-ai-brand: #2563eb; --codevynewp-ai-brand-dark: #1e40af; --codevynewp-ai-brand-soft: #eff6ff; --codevynewp-ai-ink: #0f172a; --codevynewp-ai-muted: #64748b; --codevynewp-ai-line: #e2e8f0; --codevynewp-ai-card: #fff; max-width: 1240px; }
+.codevynewp-ai-settings * { box-sizing: border-box; }
+
+.codevynewp-ai-hero {
+	display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+	margin: 18px 0 16px; padding: 22px 26px; border-radius: 14px; color: #fff;
+	background: linear-gradient(120deg, #1e3a8a 0%, #2563eb 55%, #7c3aed 100%);
+	box-shadow: 0 10px 30px rgba(37, 99, 235, .2);
+}
+.codevynewp-ai-hero__brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.codevynewp-ai-hero__logo {
+	width: 56px; height: 56px; flex: none; border-radius: 50%; overflow: hidden;
+	display: flex; align-items: center; justify-content: center;
+	background: #fff; color: var(--codevynewp-ai-brand); font-weight: 800; font-size: 18px; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25);
+}
+.codevynewp-ai-hero__logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.codevynewp-ai-settings .codevynewp-ai-hero h1 { margin: 0; padding: 0; color: #fff; font-size: 23px; font-weight: 700; line-height: 1.25; }
+.codevynewp-ai-hero p { margin: 4px 0 0; color: rgba(255, 255, 255, .88); font-size: 14px; }
+.codevynewp-ai-hero__version { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 2px 9px; border-radius: 999px; background: rgba(255, 255, 255, .18); font-size: 12px; font-weight: 600; }
+.codevynewp-ai-hero__links { display: flex; gap: 8px; flex-wrap: wrap; }
+.codevynewp-ai-hero__btn {
+	display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, .45); color: #fff; text-decoration: none; font-weight: 600; font-size: 13px;
+}
+.codevynewp-ai-hero__btn:hover, .codevynewp-ai-hero__btn:focus { background: rgba(255, 255, 255, .14); color: #fff; }
+.codevynewp-ai-hero__btn--light { background: #fff; border-color: #fff; color: var(--codevynewp-ai-brand-dark); }
+.codevynewp-ai-hero__btn--light:hover, .codevynewp-ai-hero__btn--light:focus { background: var(--codevynewp-ai-brand-soft); color: var(--codevynewp-ai-brand-dark); }
+.codevynewp-ai-hero__btn .dashicons { font-size: 16px; width: 16px; height: 16px; }
+
+.codevynewp-ai-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 0 0 20px; }
+.codevynewp-ai-stat { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; background: var(--codevynewp-ai-card); border: 1px solid var(--codevynewp-ai-line); border-radius: 12px; }
+.codevynewp-ai-stat__icon { flex: none; width: 36px !important; height: 36px !important; border-radius: 10px; background: #f1f5f9; color: #475569; font-size: 18px !important; line-height: 36px !important; text-align: center; }
+.codevynewp-ai-stat__text { display: flex; flex-direction: column; min-width: 0; }
+.codevynewp-ai-stat__label { font-size: 12px; color: var(--codevynewp-ai-muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.codevynewp-ai-stat__value { font-size: 16px; color: var(--codevynewp-ai-ink); margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.codevynewp-ai-stat__note { font-size: 12px; color: var(--codevynewp-ai-muted); line-height: 1.4; }
+.codevynewp-ai-stat--good .codevynewp-ai-stat__icon { background: #dcfce7; color: #15803d; }
+.codevynewp-ai-stat--good .codevynewp-ai-stat__value { color: #15803d; }
+.codevynewp-ai-stat--warn .codevynewp-ai-stat__icon { background: #fef3c7; color: #b45309; }
+.codevynewp-ai-stat--warn .codevynewp-ai-stat__value { color: #b45309; }
+.codevynewp-ai-stat--bad .codevynewp-ai-stat__icon { background: #fee2e2; color: #b91c1c; }
+.codevynewp-ai-stat--bad .codevynewp-ai-stat__value { color: #b91c1c; }
+.codevynewp-ai-stat--off .codevynewp-ai-stat__value { color: #64748b; }
+
+.codevynewp-ai-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; align-items: start; }
+.codevynewp-ai-nav { position: sticky; top: 52px; }
+.codevynewp-ai-nav ul { margin: 0; padding: 8px; background: var(--codevynewp-ai-card); border: 1px solid var(--codevynewp-ai-line); border-radius: 12px; }
+.codevynewp-ai-nav li { margin: 0; }
+.codevynewp-ai-nav a { display: block; padding: 8px 12px; border-radius: 8px; color: #334155; text-decoration: none; font-weight: 500; border-left: 3px solid transparent; }
+.codevynewp-ai-nav a:hover { background: #f1f5f9; color: var(--codevynewp-ai-ink); }
+.codevynewp-ai-nav a.is-current { background: var(--codevynewp-ai-brand-soft); color: var(--codevynewp-ai-brand-dark); border-left-color: var(--codevynewp-ai-brand); font-weight: 600; }
+.codevynewp-ai-nav a:focus { box-shadow: 0 0 0 2px var(--codevynewp-ai-brand); outline: none; }
+
+.codevynewp-ai-content { min-width: 0; }
+.codevynewp-ai-section { scroll-margin-top: 52px; margin: 0 0 20px; background: var(--codevynewp-ai-card); border: 1px solid var(--codevynewp-ai-line); border-radius: 12px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+.codevynewp-ai-section__head { display: flex; gap: 14px; align-items: flex-start; padding: 18px 22px; border-bottom: 1px solid var(--codevynewp-ai-line); }
+.codevynewp-ai-section__icon { flex: none; width: 38px !important; height: 38px !important; border-radius: 10px; background: var(--codevynewp-ai-brand-soft); color: var(--codevynewp-ai-brand); font-size: 20px !important; line-height: 38px !important; text-align: center; }
+.codevynewp-ai-settings .codevynewp-ai-section__head h2 { margin: 0; padding: 0; font-size: 16px; font-weight: 700; color: var(--codevynewp-ai-ink); }
+.codevynewp-ai-section__head p { margin: 3px 0 0; color: var(--codevynewp-ai-muted); font-size: 13px; max-width: 760px; }
+.codevynewp-ai-section__body { padding: 18px 22px; }
+.codevynewp-ai-settings .codevynewp-ai-section .form-table { margin: 0; }
+.codevynewp-ai-settings .codevynewp-ai-section .form-table tr + tr { border-top: 1px solid #f1f5f9; }
+.codevynewp-ai-settings .codevynewp-ai-section .form-table th { width: 230px; padding: 18px 12px 18px 22px; color: #1e293b; font-weight: 600; }
+.codevynewp-ai-settings .codevynewp-ai-section .form-table td { padding: 15px 22px 15px 10px; }
+.codevynewp-ai-settings .codevynewp-ai-section .form-table td p.description { color: var(--codevynewp-ai-muted); max-width: 640px; }
+.codevynewp-ai-settings input[type=text], .codevynewp-ai-settings input[type=password], .codevynewp-ai-settings input[type=number], .codevynewp-ai-settings select, .codevynewp-ai-settings textarea {
+	border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: none; min-height: 36px;
+}
+.codevynewp-ai-settings input[type=text], .codevynewp-ai-settings input[type=password], .codevynewp-ai-settings select { min-width: min(100%, 420px); }
+.codevynewp-ai-settings textarea { max-width: 640px; padding: 8px 10px; }
+.codevynewp-ai-settings input:focus, .codevynewp-ai-settings select:focus, .codevynewp-ai-settings textarea:focus { border-color: var(--codevynewp-ai-brand); box-shadow: 0 0 0 1px var(--codevynewp-ai-brand); outline: none; }
+
+/* Checkboxes in setting rows look like switches; they are still real checkboxes. */
+.codevynewp-ai-settings .form-table td > label > input[type=checkbox] {
+	-webkit-appearance: none; appearance: none; position: relative; width: 38px; height: 22px; margin: 0 8px 0 0; vertical-align: middle;
+	border: 0; border-radius: 999px; background: #cbd5e1; box-shadow: none; cursor: pointer; transition: background .15s;
+}
+.codevynewp-ai-settings .form-table td > label > input[type=checkbox]::before {
+	content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; margin: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .15s;
+}
+.codevynewp-ai-settings .form-table td > label > input[type=checkbox]:checked { background: var(--codevynewp-ai-brand); }
+.codevynewp-ai-settings .form-table td > label > input[type=checkbox]:checked::before { content: ""; transform: translateX(16px); }
+.codevynewp-ai-settings .form-table td > label > input[type=checkbox]:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--codevynewp-ai-brand); }
+.codevynewp-ai-settings .form-table td > label { display: inline-flex; align-items: flex-start; gap: 0; max-width: 680px; line-height: 1.5; }
+.codevynewp-ai-settings .form-table td > label > input[type=checkbox] { flex: none; margin-top: 1px; }
+.codevynewp-ai-settings .codevynewp-ai-inline-check { margin-top: 8px; }
+.codevynewp-ai-settings .form-table td > label.codevynewp-ai-inline-check > input[type=checkbox] { width: 16px; height: 16px; border-radius: 4px; background: #fff; border: 1px solid #94a3b8; -webkit-appearance: checkbox; appearance: auto; }
+.codevynewp-ai-settings .form-table td > label.codevynewp-ai-inline-check > input[type=checkbox]::before { display: none; }
+
+.codevynewp-ai-segmented { display: inline-flex; padding: 3px; border-radius: 10px; background: #f1f5f9; border: 1px solid var(--codevynewp-ai-line); }
+.codevynewp-ai-segmented label { position: relative; margin: 0 !important; }
+.codevynewp-ai-segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.codevynewp-ai-segmented span { display: block; padding: 6px 16px; border-radius: 8px; color: #475569; font-weight: 600; cursor: pointer; }
+.codevynewp-ai-segmented input:checked + span { background: #fff; color: var(--codevynewp-ai-brand-dark); box-shadow: 0 1px 3px rgba(15, 23, 42, .15); }
+.codevynewp-ai-segmented input:focus-visible + span { box-shadow: 0 0 0 2px var(--codevynewp-ai-brand); }
+
+.codevynewp-ai-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.codevynewp-ai-way { display: flex; gap: 12px; padding: 14px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc; }
+.codevynewp-ai-way__num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--codevynewp-ai-brand); color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.codevynewp-ai-way strong { color: var(--codevynewp-ai-ink); }
+.codevynewp-ai-way p { margin: 4px 0 0; color: var(--codevynewp-ai-muted); font-size: 13px; }
+.codevynewp-ai-copy { cursor: copy; padding: 3px 8px; border-radius: 6px; background: #fff; border: 1px solid #cbd5e1; }
+.codevynewp-ai-copy.is-copied { border-color: var(--codevynewp-ai-brand); color: var(--codevynewp-ai-brand-dark); }
+
+#codevynewp-ai-test-btn .dashicons { font-size: 16px; width: 16px; height: 16px; vertical-align: text-bottom; color: var(--codevynewp-ai-brand); }
+.codevynewp-ai-hidden-form { display: none; }
+
+.codevynewp-ai-savebar {
+	position: sticky; bottom: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+	margin: 0 0 20px; padding: 12px 18px; background: rgba(255, 255, 255, .96); border: 1px solid var(--codevynewp-ai-line); border-radius: 12px;
+	box-shadow: 0 -6px 20px rgba(15, 23, 42, .08); backdrop-filter: blur(4px);
+}
+.codevynewp-ai-savebar__text { color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-savebar.is-dirty { border-color: #f59e0b; }
+.codevynewp-ai-savebar.is-dirty .codevynewp-ai-savebar__text { color: #b45309; font-weight: 600; }
+.codevynewp-ai-settings .codevynewp-ai-savebar .button-primary { background: var(--codevynewp-ai-brand); border-color: var(--codevynewp-ai-brand); border-radius: 8px; padding: 0 22px; }
+.codevynewp-ai-settings .codevynewp-ai-savebar .button-primary:hover, .codevynewp-ai-settings .codevynewp-ai-savebar .button-primary:focus { background: var(--codevynewp-ai-brand-dark); border-color: var(--codevynewp-ai-brand-dark); }
+.codevynewp-ai-settings .codevynewp-ai-section .codevynewp-ai-usage { max-width: none; border-radius: 8px; overflow: hidden; }
+.codevynewp-ai-settings .codevynewp-ai-section__body > p:last-child { margin-bottom: 0; }
+.codevynewp-ai-settings .notice { border-radius: 8px; }
+
+@media (max-width: 960px) {
+	.codevynewp-ai-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+	.codevynewp-ai-nav, .codevynewp-ai-content { min-width: 0; }
+	.codevynewp-ai-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+	.codevynewp-ai-stat { padding: 10px 12px; gap: 10px; }
+	.codevynewp-ai-stat__icon { display: none !important; }
+	.codevynewp-ai-nav { position: sticky; top: 46px; z-index: 11; }
+	.codevynewp-ai-nav ul { display: flex; gap: 4px; overflow-x: auto; padding: 6px; scrollbar-width: none; }
+	.codevynewp-ai-nav a { white-space: nowrap; border-left: 0; padding: 6px 12px; }
+	.codevynewp-ai-nav a.is-current { border-left: 0; }
+	.codevynewp-ai-section { scroll-margin-top: 110px; }
+}
+@media (max-width: 782px) {
+	.codevynewp-ai-hero { padding: 18px; }
+	.codevynewp-ai-settings .codevynewp-ai-hero h1 { font-size: 19px; }
+	.codevynewp-ai-settings .codevynewp-ai-section .form-table th { padding: 16px 18px 4px; width: auto; }
+	.codevynewp-ai-settings .codevynewp-ai-section .form-table td { padding: 4px 18px 16px; }
+	.codevynewp-ai-section__head { padding: 16px 18px; }
+	.codevynewp-ai-section__body { padding: 16px 18px; }
+	.codevynewp-ai-savebar { flex-direction: column; align-items: stretch; text-align: center; }
+	.codevynewp-ai-settings input[type=text], .codevynewp-ai-settings input[type=password], .codevynewp-ai-settings select { min-width: 0; width: 100%; }
+}
+
+
+.codevynewp-ai-settings .codevynewp-ai-section__body { overflow-x: auto; }
+@media (max-width: 600px) {
+	.codevynewp-ai-settings .codevynewp-ai-usage th:nth-child(3), .codevynewp-ai-settings .codevynewp-ai-usage td:nth-child(3), .codevynewp-ai-settings .codevynewp-ai-usage th:nth-child(4), .codevynewp-ai-settings .codevynewp-ai-usage td:nth-child(4), .codevynewp-ai-settings .codevynewp-ai-usage th:nth-child(5), .codevynewp-ai-settings .codevynewp-ai-usage td:nth-child(5) { display: none; }
+	.codevynewp-ai-hero__links { width: 100%; }
+	.codevynewp-ai-nav { top: 0; }
+}
+.codevynewp-ai-settings .codevynewp-ai-image-field__preview { box-sizing: content-box; }
+
+/* Codevyne additions */
+.codevynewp-ai-hero__logo .dashicons { font-size: 28px; width: 28px; height: 28px; }
+.codevynewp-ai-privacy-note { display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--codevynewp-ai-brand-soft); color: #1e3a8a; font-size: 13px; }
+.codevynewp-ai-privacy-note .dashicons { flex: none; color: var(--codevynewp-ai-brand); }
+.codevynewp-ai-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.codevynewp-ai-chips label { position: relative; margin: 0 !important; }
+.codevynewp-ai-chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.codevynewp-ai-chips span { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-weight: 500; cursor: pointer; }
+.codevynewp-ai-chips span::before { content: "+ "; color: var(--codevynewp-ai-muted); }
+.codevynewp-ai-chips input:checked + span { background: var(--codevynewp-ai-brand-soft); border-color: var(--codevynewp-ai-brand); color: var(--codevynewp-ai-brand-dark); font-weight: 600; }
+.codevynewp-ai-chips input:checked + span::before { content: "\2713  "; color: var(--codevynewp-ai-brand); }
+.codevynewp-ai-chips input:focus-visible + span { box-shadow: 0 0 0 2px var(--codevynewp-ai-brand); }
+.codevynewp-ai-inline-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+.codevynewp-ai-settings .codevynewp-ai-inline-fields select, .codevynewp-ai-settings .codevynewp-ai-inline-fields input[type=text] { min-width: 220px; }
+.codevynewp-ai-settings .wp-picker-container input[type=text].wp-color-picker { min-width: 0; width: 6.5rem; min-height: 30px; }
+.codevynewp-ai-settings .wp-picker-container .wp-color-result.button { border-radius: 8px; }
+.codevynewp-ai-settings .codevynewp-ai-image-field__preview { background: var(--codevynewp-ai-brand); }
+
+/* AI services order and one card per service */
+.codevynewp-ai-order { list-style: none; margin: 0; padding: 0; max-width: 520px; counter-reset: codevynewp-ai-order; }
+.codevynewp-ai-order__item { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; counter-increment: codevynewp-ai-order; }
+.codevynewp-ai-order__num { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--codevynewp-ai-brand-soft); color: var(--codevynewp-ai-brand-dark); font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.codevynewp-ai-order__num::before { content: counter(codevynewp-ai-order); }
+.codevynewp-ai-order__name { flex: 1; min-width: 0; }
+.codevynewp-ai-order__company { color: var(--codevynewp-ai-muted); font-size: 12px; }
+.codevynewp-ai-order__moves { display: inline-flex; gap: 4px; }
+.codevynewp-ai-settings .codevynewp-ai-order__moves .button { min-height: 28px; padding: 0 6px; line-height: 1; }
+.codevynewp-ai-order__moves .dashicons { font-size: 16px; width: 16px; height: 16px; margin-top: 5px; }
+.codevynewp-ai-order__item:first-child .codevynewp-ai-order__up, .codevynewp-ai-order__item:last-child .codevynewp-ai-order__down { visibility: hidden; }
+.codevynewp-ai-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.codevynewp-ai-badge--good { background: #dcfce7; color: #166534; }
+.codevynewp-ai-badge--off { background: #f1f5f9; color: #64748b; }
+.codevynewp-ai-provider { margin: 8px 20px 16px; padding: 4px 16px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.codevynewp-ai-provider__title { margin: 14px 0 0; font-size: 14px; }
+@media (max-width: 782px) {
+	.codevynewp-ai-provider { margin: 8px 0 16px; padding: 4px 12px 0; }
+	.codevynewp-ai-order__item { flex-wrap: wrap; }
+	.codevynewp-ai-settings .codevynewp-ai-order__moves .button { min-height: 40px; min-width: 40px; }
+	.codevynewp-ai-order__moves .dashicons { margin-top: 0; }
+}
